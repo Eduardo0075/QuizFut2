@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master Futebol</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --dark: #1b1f23;
+            --light: #f4f4f4;
+            --accent: #ffd700;
+            --danger: #c62828;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: var(--light);
+        }
+
+        header {
+            background-color: var(--dark);
+            color: var(--accent);
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 550px;
+            position: relative;
+        }
+
+        /* Estilo do Timer */
+        .timer-container {
+            text-align: right;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .timer-low { color: var(--danger); animation: blink 0.8s infinite; }
+
+        @keyframes blink {
+            50% { opacity: 0.5; }
+        }
+
+        .step { display: none; }
+        .active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { color: var(--dark); margin-bottom: 20px; font-size: 1.2rem; }
+
+        .options { display: grid; gap: 10px; }
+
+        .btn-option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .btn-option:hover {
+            border-color: var(--primary);
+            background-color: #e8f5e9;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        #progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .result-title { color: var(--primary); font-size: 1.5rem; }
+
+        footer {
+            background-color: var(--dark);
+            color: #ccc;
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚽ QUIZ FUT</h1>
+</header>
+
+<main>
+    <div class="quiz-card">
+        <div id="timer-display" class="timer-container">Tempo: <span id="time-left">15</span>s</div>
+        
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+
+        <div class="step active">
+            <h2>1. Qual jogador detém o recorde de mais gols marcados em uma única edição de Champions League (17 gols)?</h2>
+            <div class="options">
+                <button class="btn-option" onclick="next(0)">Lionel Messi</button>
+                <button class="btn-option" onclick="next(1)">Cristiano Ronaldo</button>
+                <button class="btn-option" onclick="next(0)">Robert Lewandowski</button>
+                <button class="btn-option" onclick="next(0)">Karim Benzema</button>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>2. Qual foi a única seleção a participar de todas as Copas do Mundo sem nunca ter ficado de fora?</h2>
+            <div class="options">
+                <button class="btn-option" onclick="next(0)">Alemanha</button>
+                <button class="btn-option" onclick="next(0)">Itália</button>
+                <button class="btn-option" onclick="next(1)">Brasil</button>
+                <button class="btn-option" onclick="next(0)">Argentina</button>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>3. Quem era o treinador da Seleção Brasileira na conquista do Tetra em 1994?</h2>
+            <div class="options">
+                <button class="btn-option" onclick="next(0)">Telê Santana</button>
+                <button class="btn-option" onclick="next(1)">Carlos Alberto Parreira</button>
+                <button class="btn-option" onclick="next(0)">Mário Zagallo</button>
+                <button class="btn-option" onclick="next(0)">Vicente Feola</button>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>4. Qual clube europeu é conhecido como "The Old Lady" (A Velha Senhora)?</h2>
+            <div class="options">
+                <button class="btn-option" onclick="next(0)">Real Madrid</button>
+                <button class="btn-option" onclick="next(0)">Liverpool</button>
+                <button class="btn-option" onclick="next(1)">Juventus</button>
+                <button class="btn-option" onclick="next(0)">Bayern de Munique</button>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>5. Em que ano a França conquistou sua primeira Copa do Mundo?</h2>
+            <div class="options">
+                <button class="btn-option" onclick="next(0)">1982</button>
+                <button class="btn-option" onclick="next(1)">1998</button>
+                <button class="btn-option" onclick="next(0)">2002</button>
+                <button class="btn-option" onclick="next(0)">2018</button>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>6. Qual jogador marcou o gol do título da Espanha na final da Copa de 2010?</h2>
+            <div class="options">
+                <button class="btn-option" onclick="next(0)">Xavi Hernández</button>
+                <button class="btn-option" onclick="next(0)">David Villa</button>
+                <button class="btn-option" onclick="next(0)">Fernando Torres</button>
+                <button class="btn-option" onclick="next(1)">Andrés Iniesta</button>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>7. Qual goleiro africano ficou famoso por jogar de calças na Copa de 1990?</h2>
+            <div class="options">
+                <button class="btn-option" onclick="next(1)">Thomas N'Kono</button>
+                <button class="btn-option" onclick="next(0)">Joseph-Antoine Bell</button>
+                <button class="btn-option" onclick="next(0)">Vincent Enyeama</button>
+                <button class="btn-option" onclick="next(0)">Bruce Grobbelaar</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="step">
+            <h2 class="result-title">Fim do Desafio!</h2>
+            <p id="score-text"></p>
+            <button class="btn-option" style="text-align:center; background: var(--primary); color: white;" onclick="location.reload()">Reiniciar Quiz</button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; Quiz desenvolvido por Edu</p>
+</footer>
+
+<script>
+    let currentStep = 0;
+    let score = 0;
+    let timeLeft = 15; // Segundos por pergunta
+    let timerInterval;
+
+    const steps = document.querySelectorAll('.step');
+    const progressFill = document.getElementById('progress-fill');
+    const timeText = document.getElementById('time-left');
+    const timerDisplay = document.getElementById('timer-display');
+
+    function startTimer() {
+        timeLeft = 15; // Reinicia o tempo
+        timeText.innerText = timeLeft;
+        timerDisplay.classList.remove('timer-low');
+        
+        clearInterval(timerInterval); // Limpa qualquer timer anterior
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timeText.innerText = timeLeft;
+
+            if (timeLeft <= 5) {
+                timerDisplay.classList.add('timer-low');
+            }
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                next(0); // Se o tempo acabar, passa com 0 pontos
+            }
+        }, 1000);
+    }
+
+    function next(points) {
+        clearInterval(timerInterval); // Para o timer ao responder
+        score += points;
+        
+        steps[currentStep].classList.remove('active');
+        currentStep++;
+
+        // Barra de progresso baseada no total de perguntas (7)
+        const totalQuestions = steps.length - 1; 
+        const progressPercent = (currentStep / totalQuestions) * 100;
+        progressFill.style.width = progressPercent + "%";
+
+        if (currentStep < totalQuestions) {
+            steps[currentStep].classList.add('active');
+            startTimer(); // Inicia timer para a próxima pergunta
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        timerDisplay.style.display = 'none'; // Esconde o timer no final
+        steps[currentStep].classList.add('active');
+        
+        const text = document.getElementById('score-text');
+        let msg = "";
+        if(score === 7) msg = "🔥 Perfeito! Você é um historiador do futebol!";
+        else if(score >= 4) msg = "⚽ Muito bom! Você conhece bem o esporte.";
+        else msg = "👟 Precisa treinar mais seus conhecimentos básicos.";
+
+        text.innerHTML = `Você acertou <strong>${score}</strong> de 7 perguntas.<br><br>${msg}`;
+    }
+
+    // Inicia o primeiro timer ao carregar
+    window.onload = startTimer;
+</script>
+
+</body>
+</html>
